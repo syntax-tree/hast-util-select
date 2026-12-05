@@ -1983,6 +1983,22 @@ test('select.matches()', async function (t) {
       await t.test('should ignore empty ranges', async function () {
         assert.ok(matches(':lang(de,, en)', h('html', {lang: 'en'})))
       })
+
+      await t.test('should support quoted ranges (double)', async function () {
+        assert.ok(matches(':lang("de", "en")', h('html', {lang: 'en'})))
+      })
+
+      await t.test('should support quoted ranges (single)', async function () {
+        assert.ok(matches(":lang('en')", h('html', {lang: 'en'})))
+      })
+
+      await t.test('should ignore empty quoted ranges', async function () {
+        assert.ok(!matches(':lang("")', h('html', {lang: 'en'})))
+      })
+
+      await t.test('should not unquote unbalanced quotes', async function () {
+        assert.ok(!matches(':lang("en)', h('html', {lang: 'en'})))
+      })
     })
 
     await t.test(':dir()', async function (t) {
