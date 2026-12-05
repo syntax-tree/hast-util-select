@@ -64,7 +64,7 @@ which can find and match any unist node.
 ## Install
 
 This package is [ESM only][github-gist-esm].
-In Node.js (version 16+),
+In Node.js (version 22+),
 install with [npm][npmjs-install]:
 
 ```sh
@@ -75,7 +75,7 @@ In browsers with [`esm.sh`][esmsh]:
 
 ```html
 <script type="module">
-  import {matches, select, selectAll} from 'https://esm.sh/hast-util-select@6?bundle'
+  import {matches, select, selectAll} from 'https://esm.sh/hast-util-select@7?bundle'
 </script>
 ```
 
@@ -404,8 +404,8 @@ versions of Node.js.
 When we cut a new major release,
 we drop support for unmaintained versions of Node.
 This means we try to keep the current release line,
-`hast-util-select@6`,
-compatible with Node.js 16.
+`hast-util-select@7`,
+compatible with Node.js 22.
 
 ## Security
 
