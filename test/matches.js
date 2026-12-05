@@ -1979,6 +1979,10 @@ test('select.matches()', async function (t) {
           )
         }
       )
+
+      await t.test('should ignore empty ranges', async function () {
+        assert.ok(matches(':lang(de,, en)', h('html', {lang: 'en'})))
+      })
     })
 
     await t.test(':dir()', async function (t) {
