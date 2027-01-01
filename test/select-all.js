@@ -505,91 +505,69 @@ test('select.selectAll()', async function (t) {
         )
       })
 
+      // To do: support nesting, such as `:nth-child(even of section h1)`.
+      // That needs a list of ancestors.
+      await t.test('should support `of` syntax', async function () {
+        const tree = h('section', [
+          h('p', 'Alpha'),
+          h('h1', 'Bravo'),
+          h('p', 'Charlie'),
+          h('p', 'Delta')
+        ])
+
+        assert.deepEqual(selectAll(':nth-child(even of p)', tree), [
+          h('p', 'Charlie')
+        ])
+      })
+
+      await t.test('should support `of` syntax in `:not`', async function () {
+        const tree = h('section', [
+          h('p', 'Alpha'),
+          h('h1', 'Bravo'),
+          h('p', 'Charlie'),
+          h('p', 'Delta')
+        ])
+
+        assert.deepEqual(selectAll('p:not(:nth-child(1 of p))', tree), [
+          h('p', 'Charlie'),
+          h('p', 'Delta')
+        ])
+      })
+
       await t.test(
-        'should throw on unsupported `of` syntax',
+        'should not use the language of an element for its siblings',
         async function () {
-          assert.throws(function () {
-            selectAll(':nth-child(odd of a)', h('span'))
-          }, /Expected `nth` formula, such as `even` or `2n\+1` \(`of` is not yet supported\)/)
+          const tree = h('section', {lang: 'en'}, [
+            h('p', 'Alpha'),
+            h('p', {lang: 'fr'}, 'Bravo'),
+            h('p', 'Charlie')
+          ])
+
+          assert.deepEqual(selectAll('p:nth-child(2 of :lang(en))', tree), [
+            h('p', 'Charlie')
+          ])
         }
       )
 
-      // To do: add `of Selector` syntax.
-      // These can be deep, such as `:nth-child(even of section h1)`.
-      // To add this, I think we need to add support to `matches` to pass a
-      // list of ancestors (which is likely useful in and of itself).
-      // In `:nth` stuff we can than filter nodes both on the `nth`, and the
-      // `of` selector.
-      // await t.test('should support `of` syntax (reference)', async function () {
-      //   const tree = h('section', [
-      //     h('p', 'Alpha'),
-      //     h('p', 'Bravo'),
-      //     h('h1', 'Charlie'),
-      //     h('p', 'Delta'),
-      //     h('p', 'Echo'),
-      //     h('p', 'Foxtrot'),
-      //     h('h1', 'Golf')
-      //   ])
-
-      //   assert.deepEqual(selectAll(':is(h1, p):nth-child(even)', tree), [
-      //     tree.children[1],
-      //     tree.children[3],
-      //     tree.children[5]
-      //   ])
-      // })
-
-      // await t.test('should support `of` syntax (#1)', async function () {
-      //   const tree = h('section', [
-      //     h('p', 'Alpha'),
-      //     h('p', 'Bravo'),
-      //     h('h1', 'Charlie'),
-      //     h('p', 'Delta'),
-      //     h('p', 'Echo'),
-      //     h('p', 'Foxtrot'),
-      //     h('h1', 'Golf')
-      //   ])
-
-      //   assert.deepEqual(selectAll(':is(h1, p):nth-child(even of p)', tree), [
-      //     tree.children[1],
-      //     tree.children[4]
-      //   ])
-      // })
-
-      // await t.test('should support `of` syntax (#2)', async function () {
-      //   const tree = h('section', [
-      //     h('p', 'Alpha'),
-      //     h('p', 'Bravo'),
-      //     h('h1', 'Charlie'),
-      //     h('p', 'Delta'),
-      //     h('p', 'Echo'),
-      //     h('p', 'Foxtrot'),
-      //     h('h1', 'Golf')
-      //   ])
-
-      //   assert.deepEqual(selectAll(':is(h1, p):nth-child(even of h1)', tree), [
-      //     tree.children[6]
-      //   ])
-      // })
-
-      // await t.test('should support `of` syntax (#3)', async function () {
-      //   const tree = h('section', [
-      //     h('p', 'Alpha'),
-      //     h('p', 'Bravo'),
-      //     h('h1', 'Charlie'),
-      //     h('p', 'Delta'),
-      //     h('p', 'Echo'),
-      //     h('p', 'Foxtrot'),
-      //     h('h1', 'Golf')
-      //   ])
-
-      //   assert.deepEqual(
-      //     selectAll(':is(h1, p):nth-child(even of section h1)', tree),
-      //     [tree.children[6]]
-      //   )
-      // })
+      await t.test('should ignore `of` syntax w/o parent', async function () {
+        assert.deepEqual(selectAll(':nth-child(1 of p)', h('p')), [])
+      })
     })
 
     await t.test(':nth-last-child', async function (t) {
+      await t.test('should support `of` syntax', async function () {
+        const tree = h('section', [
+          h('p', 'Alpha'),
+          h('h1', 'Bravo'),
+          h('p', 'Charlie'),
+          h('p', 'Delta')
+        ])
+
+        assert.deepEqual(selectAll(':nth-last-child(3 of p)', tree), [
+          h('p', 'Alpha')
+        ])
+      })
+
       await t.test(
         'should return all `:nth-last-child(odd)`s',
         async function () {
