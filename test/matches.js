@@ -1755,6 +1755,23 @@ test('select.matches()', async function (t) {
       })
     })
 
+    await t.test('casing', async function (t) {
+      await t.test(
+        'should ignore case of tag names in HTML',
+        async function () {
+          assert.ok(matches('P', h('p')))
+        }
+      )
+
+      await t.test('should honor case of tag names in SVG', async function () {
+        assert.ok(!matches('G', s('g'), 'svg'))
+      })
+
+      await t.test('should ignore case of pseudos', async function () {
+        assert.ok(matches('p:NOT(.a)', h('p')))
+      })
+    })
+
     await t.test(':disabled', async function (t) {
       const things = [
         'button',
