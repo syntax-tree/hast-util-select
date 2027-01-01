@@ -505,8 +505,6 @@ test('select.selectAll()', async function (t) {
         )
       })
 
-      // To do: support nesting, such as `:nth-child(even of section h1)`.
-      // That needs a list of ancestors.
       await t.test('should support `of` syntax', async function () {
         const tree = h('section', [
           h('p', 'Alpha'),
@@ -548,6 +546,20 @@ test('select.selectAll()', async function (t) {
           ])
         }
       )
+
+      await t.test('should support nesting in `of` syntax', async function () {
+        const tree = h('section', [
+          h('p', 'Alpha'),
+          h('h1', 'Bravo'),
+          h('p', 'Charlie'),
+          h('p', 'Delta')
+        ])
+
+        assert.deepEqual(
+          selectAll(':nth-child(2 of section p, h1 + p)', tree),
+          [h('p', 'Charlie')]
+        )
+      })
 
       await t.test('should ignore `of` syntax w/o parent', async function () {
         assert.deepEqual(selectAll(':nth-child(1 of p)', h('p')), [])

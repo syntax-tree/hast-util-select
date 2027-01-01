@@ -322,9 +322,9 @@ Yields:
 * [x] \* `:only-child` (pseudo-class)
 * [x] \* `:only-of-type` (pseudo-class)
 * [x] \* `:nth-child()` (functional pseudo-class)
-* [x] \* ‖ `:nth-child(n of S)` (functional pseudo-class)
+* [x] \* `:nth-child(n of S)` (functional pseudo-class)
 * [x] \* `:nth-last-child()` (functional pseudo-class)
-* [x] \* ‖ `:nth-last-child(n of S)` (functional pseudo-class)
+* [x] \* `:nth-last-child(n of S)` (functional pseudo-class)
 * [x] \* `:nth-last-of-type()` (functional pseudo-class)
 * [x] \* `:nth-of-type()` (functional pseudo-class)
 
@@ -389,7 +389,6 @@ Yields:
 * ‡ — not very interested in writing / including the code for this
 * § — too new,
   the spec is still changing
-* ‖ — `S` cannot contain combinators (such as `a b`)
 * `:any()` and `:matches()` are renamed to `:is()` in CSS.
 
 ## Syntax tree
