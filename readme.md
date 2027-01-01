@@ -271,7 +271,7 @@ Namespace (TypeScript type).
 ###### Type
 
 ```ts
-type Space = 'html' | 'svg'
+type Space = 'html' | 'mathml' | 'svg'
 ```
 
 ## Support
