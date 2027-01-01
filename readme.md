@@ -302,6 +302,7 @@ Yields:
 * [x] `:is()` (functional pseudo-class)
 * [x] `:lang()` (functional pseudo-class)
 * [x] `:not()` (functional pseudo-class)
+* [x] `:where()` (functional pseudo-class)
 * [x] `:any-link` (pseudo-class)
 * [x] `:blank` (pseudo-class)
 * [x] `:checked` (pseudo-class)
@@ -377,7 +378,6 @@ Yields:
 * [ ] ‡ `:valid` (pseudo-class)
 * [ ] † `:visited` (pseudo-class)
 * [ ] † `:volume-locked` (pseudo-class)
-* [ ] § `:where()` (functional pseudo-class)
 * [ ] † `::before` (pseudo-elements: none are supported)
 
 ###### Notes

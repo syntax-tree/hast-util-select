@@ -1755,6 +1755,16 @@ test('select.matches()', async function (t) {
       })
     })
 
+    await t.test(':where', async function (t) {
+      await t.test('should match if any matches', async function () {
+        assert.ok(matches(':where(a, b)', h('b')))
+      })
+
+      await t.test('should not match if nothing matches', async function () {
+        assert.ok(!matches(':where(a, b)', h('i')))
+      })
+    })
+
     await t.test('casing', async function (t) {
       await t.test(
         'should ignore case of tag names in HTML',
