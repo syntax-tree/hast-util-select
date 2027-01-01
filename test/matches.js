@@ -342,6 +342,20 @@ test('select.matches()', async function (t) {
     )
 
     await t.test(
+      'should match if attribute matches (booleanish, `true`)',
+      async function () {
+        assert.ok(matches('[aria-hidden=true]', h('div', {ariaHidden: true})))
+      }
+    )
+
+    await t.test(
+      'should match if attribute matches (booleanish, `false`)',
+      async function () {
+        assert.ok(matches('[aria-hidden=false]', h('div', {ariaHidden: false})))
+      }
+    )
+
+    await t.test(
       'should match if attribute matches (overloaded boolean, 2)',
       async function () {
         assert.ok(
@@ -2314,6 +2328,13 @@ test('select.matches()', async function (t) {
         'should match on element w/ contenteditable',
         async function () {
           assert.ok(matches(':read-write', h('div', {contentEditable: 'true'})))
+        }
+      )
+
+      await t.test(
+        'should match on element w/ contenteditable (boolean)',
+        async function () {
+          assert.ok(matches(':read-write', h('div', {contentEditable: true})))
         }
       )
     })
