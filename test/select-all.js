@@ -1079,24 +1079,21 @@ test('select.selectAll()', async function (t) {
       }
     )
 
-    await t.test(
-      'should return elements inside SVG embedded in `[contentEditable=true]`',
-      async function () {
-        assert.deepEqual(
-          selectAll(
-            'a:read-only',
-            u('root', [
-              h('div', {contentEditable: 'true'}, [
-                s('svg', {viewBox: [0, 0, 50, 50]}, [
-                  s('a', {download: true}, '!')
-                ])
+    await t.test('should not return elements inside SVG', async function () {
+      assert.deepEqual(
+        selectAll(
+          'a:read-only',
+          u('root', [
+            h('div', {contentEditable: 'true'}, [
+              s('svg', {viewBox: [0, 0, 50, 50]}, [
+                s('a', {download: true}, '!')
               ])
             ])
-          ),
-          [s('a', {download: true}, '!')]
-        )
-      }
-    )
+          ])
+        ),
+        []
+      )
+    })
   })
 
   await t.test(':root', async function (t) {
