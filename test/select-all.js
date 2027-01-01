@@ -985,7 +985,53 @@ test('select.selectAll()', async function (t) {
     )
   })
 
+  await t.test(':disabled', async function (t) {
+    await t.test(
+      'should return fields in a disabled `fieldset`, except in its `legend`',
+      async function () {
+        assert.deepEqual(
+          selectAll(
+            'input:disabled',
+            h('fieldset', {disabled: true}, [
+              h('legend', h('input#a')),
+              h('p', h('input#b'))
+            ])
+          ),
+          [h('input#b')]
+        )
+      }
+    )
+
+    await t.test(
+      'should return options in a disabled `select`',
+      async function () {
+        assert.deepEqual(
+          selectAll(
+            'option:disabled',
+            h('select', {disabled: true}, [h('option')])
+          ),
+          [h('option')]
+        )
+      }
+    )
+  })
+
   await t.test(':read-write', async function (t) {
+    await t.test(
+      'should not return elements inside a nested `[contentEditable=false]`',
+      async function () {
+        assert.deepEqual(
+          selectAll(
+            'p:read-write',
+            h('div', {contentEditable: 'true'}, [
+              h('div', {contentEditable: 'false'}, [h('p', 'A')])
+            ])
+          ),
+          []
+        )
+      }
+    )
+
     await t.test(
       'should return elements inside `[contentEditable=true]`',
       async function () {

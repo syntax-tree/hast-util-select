@@ -1817,6 +1817,13 @@ test('select.matches()', async function (t) {
           }
         )
       }
+
+      await t.test(
+        'should not match on elements that cannot be disabled',
+        async function () {
+          assert.ok(!matches(':enabled', h('p')))
+        }
+      )
     })
 
     await t.test(':required', async function (t) {
@@ -1843,6 +1850,14 @@ test('select.matches()', async function (t) {
     })
 
     await t.test(':optional', async function (t) {
+      await t.test(
+        'should not match on elements that cannot be required',
+        async function () {
+          assert.ok(!matches(':optional', h('p')))
+          assert.ok(!matches(':optional', h('input', {type: 'submit'})))
+        }
+      )
+
       const things = ['input', 'textarea', 'select']
 
       let index = -1
@@ -2009,6 +2024,13 @@ test('select.matches()', async function (t) {
       await t.test('should ignore empty quoted ranges', async function () {
         assert.ok(!matches(':lang("")', h('html', {lang: 'en'})))
       })
+
+      await t.test(
+        'should match an empty range if w/o language',
+        async function () {
+          assert.ok(matches(':lang("")', h('html')))
+        }
+      )
 
       await t.test('should not unquote unbalanced quotes', async function () {
         assert.ok(!matches(':lang("en)', h('html', {lang: 'en'})))
@@ -2335,6 +2357,17 @@ test('select.matches()', async function (t) {
         'should match on element w/ contenteditable (boolean)',
         async function () {
           assert.ok(matches(':read-write', h('div', {contentEditable: true})))
+        }
+      )
+
+      await t.test('should not match on a checkbox', async function () {
+        assert.ok(!matches(':read-write', h('input', {type: 'checkbox'})))
+      })
+
+      await t.test(
+        'should match on element w/ empty contenteditable',
+        async function () {
+          assert.ok(matches(':read-write', h('div', {contentEditable: ''})))
         }
       )
     })
