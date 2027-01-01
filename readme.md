@@ -15,13 +15,13 @@
 * [Install](#install)
 * [Use](#use)
 * [API](#api)
+  * [`Space`](#space)
   * [`matches(selector, node[, space])`](#matchesselector-node-space)
   * [`select(selector, tree[, space])`](#selectselector-tree-space)
   * [`selectAll(selector, tree[, space])`](#selectallselector-tree-space)
-  * [`Space`](#space)
 * [Support](#support)
 * [Unsupported](#unsupported)
-* [Types](#types)
+* [Syntax tree](#syntax-tree)
 * [Compatibility](#compatibility)
 * [Security](#security)
 * [Related](#related)
@@ -106,10 +106,23 @@ console.log(selectAll('h1 ~ :nth-child(even)', tree))
 
 ## API
 
-This package exports the identifiers [`matches`][api-matches],
-[`select`][api-select],
-and [`selectAll`][api-select-all].
+This package exports the identifiers
+[`matches`][api-matches],
+[`select`][api-select], and
+[`selectAll`][api-select-all].
 There is no default export.
+It exports the additional [TypeScript][] type
+[`Space`][api-space].
+
+### `Space`
+
+Namespace (TypeScript type).
+
+###### Type
+
+```ts
+type Space = 'html' | 'mathml' | 'svg'
+```
 
 ### `matches(selector, node[, space])`
 
@@ -164,7 +177,7 @@ Searches the tree in *[preorder][github-unist-preorder]*.
 
 * `selector`
   (`string`, example: `'h1'`, `'a, b'`)
-  — CSS selector, such as (`h1`, `a, b`)
+  — CSS selector
 * `tree`
   ([`Node`][github-hast-nodes], optional)
   — tree to search
@@ -264,16 +277,6 @@ Yields:
     children: [ { type: 'text', value: 'Foxtrot' } ] } ]
 ```
 
-### `Space`
-
-Namespace (TypeScript type).
-
-###### Type
-
-```ts
-type Space = 'html' | 'mathml' | 'svg'
-```
-
 ## Support
 
 * [x] `*` (universal selector)
@@ -310,7 +313,7 @@ type Space = 'html' | 'mathml' | 'svg'
 * [x] `:read-write` (pseudo-class)
 * [x] `:required` (pseudo-class)
 * [x] `:root` (pseudo-class)
-* [x] `:scope` (pseudo-class):
+* [x] `:scope` (pseudo-class)
 * [x] \* `:first-child` (pseudo-class)
 * [x] \* `:first-of-type` (pseudo-class)
 * [x] \* `:last-child` (pseudo-class)
@@ -391,10 +394,9 @@ type Space = 'html' | 'mathml' | 'svg'
 * ‖ — pr wanted!
 * `:any()` and `:matches()` are renamed to `:is()` in CSS.
 
-## Types
+## Syntax tree
 
-This package is fully typed with [TypeScript][].
-It exports the additional type [`Space`][api-space].
+The syntax tree is [hast][github-hast].
 
 ## Compatibility
 
@@ -416,16 +418,17 @@ This package does not change the syntax tree so there are no openings for
 
 * [`unist-util-select`][github-unist-util-select]
   — select unist nodes with CSS-like selectors
-* [`hast-util-find-and-replace`](https://github.com/syntax-tree/hast-util-find-and-replace)
+* [`hast-util-find-and-replace`][github-hast-util-find-and-replace]
   — find and replace text in a hast tree
-* [`hast-util-parse-selector`](https://github.com/syntax-tree/hast-util-parse-selector)
+* [`hast-util-parse-selector`][github-hast-util-parse-selector]
   — create an element from a simple CSS selector
-* [`hast-util-from-selector`](https://github.com/syntax-tree/hast-util-from-selector)
+* [`hast-util-from-selector`][github-hast-util-from-selector]
   — create an element from a complex CSS selector
 
 ## Contribute
 
-See [`contributing.md`][health-contributing]
+See
+[`contributing.md`][health-contributing]
 in
 [`syntax-tree/.github`][health]
 for ways to get started.
@@ -475,6 +478,12 @@ or community you agree to abide by its terms.
 [github-hast]: https://github.com/syntax-tree/hast
 
 [github-hast-nodes]: https://github.com/syntax-tree/hast#nodes
+
+[github-hast-util-find-and-replace]: https://github.com/syntax-tree/hast-util-find-and-replace
+
+[github-hast-util-from-selector]: https://github.com/syntax-tree/hast-util-from-selector
+
+[github-hast-util-parse-selector]: https://github.com/syntax-tree/hast-util-parse-selector
 
 [github-unist-preorder]: https://github.com/syntax-tree/unist#preorder
 
